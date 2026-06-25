@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="640" viewBox="0 0 900 640" font-family="Segoe UI, Arial, sans-serif">
+  <!-- Document: UI mockup (wireframe) of the SDO-Information / CoE-Online object dictionary
+       view in an EtherCAT master tool for zynqmp_beckhoff_demo.
+       Artifact of US-ZBD-01 / DesignDoc_US-ZBD-01_20260625T0829. -->
+  <defs>
+    <linearGradient id="title" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b5797"/>
+      <stop offset="1" stop-color="#1f3f6e"/>
+    </linearGradient>
+    <style>
+      .hdr   { fill:#ffffff; font-size:15px; font-weight:bold; }
+      .sub   { fill:#dce6f5; font-size:11px; }
+      .colh  { fill:#33415c; font-size:12px; font-weight:bold; }
+      .cell  { fill:#1d2433; font-size:12px; }
+      .muted { fill:#6b7280; font-size:12px; }
+      .rw    { fill:#0a7d33; font-size:12px; font-weight:bold; }
+      .ro    { fill:#8a6d00; font-size:12px; }
+      .badge { fill:#ffffff; font-size:11px; font-weight:bold; }
+      .note  { fill:#475569; font-size:11px; }
+      .idx   { fill:#1d2433; font-size:12px; font-family:Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Window frame -->
+  <rect x="8" y="8" width="884" height="624" rx="8" fill="#ffffff" stroke="#c7ced9"/>
+  <!-- Title bar -->
+  <rect x="8" y="8" width="884" height="46" rx="8" fill="url(#title)"/>
+  <rect x="8" y="40" width="884" height="14" fill="#1f3f6e"/>
+  <text x="24" y="30" class="hdr">EtherCAT Master &#8212; CoE Online (SDO Information)</text>
+  <text x="24" y="46" class="sub">Slave: zynqmp_beckhoff_demo  &#183;  ZynqMP + Beckhoff ESC (ET1100)  &#183;  State: PRE-OP</text>
+
+  <!-- Mailbox protocol badges -->
+  <g>
+    <rect x="690" y="16" width="42" height="18" rx="9" fill="#0a7d33"/>
+    <text x="711" y="29" text-anchor="middle" class="badge">CoE</text>
+    <rect x="736" y="16" width="42" height="18" rx="9" fill="#b8860b"/>
+    <text x="757" y="29" text-anchor="middle" class="badge">FoE</text>
+    <rect x="782" y="16" width="42" height="18" rx="9" fill="#7a3ca8"/>
+    <text x="803" y="29" text-anchor="middle" class="badge">EoE</text>
+    <rect x="828" y="16" width="52" height="18" rx="9" fill="#445"/>
+    <text x="854" y="29" text-anchor="middle" class="badge">SDOInfo</text>
+  </g>
+
+  <!-- Toolbar -->
+  <rect x="20" y="66" width="860" height="30" rx="4" fill="#eef2f8" stroke="#d6deea"/>
+  <text x="34" y="86" class="colh">&#9112; Read OD List</text>
+  <text x="150" y="86" class="colh">&#9113; Object Desc</text>
+  <text x="270" y="86" class="colh">&#9114; Entry Desc</text>
+  <text x="690" y="86" class="note">Mailbox size: 1486 bytes</text>
+
+  <!-- Table header -->
+  <rect x="20" y="104" width="860" height="26" fill="#dbe3f0"/>
+  <text x="34"  y="122" class="colh">Index</text>
+  <text x="120" y="122" class="colh">Name</text>
+  <text x="470" y="122" class="colh">Flags</text>
+  <text x="560" y="122" class="colh">Type</text>
+  <text x="690" y="122" class="colh">Value</text>
+
+  <!-- Rows -->
+  <!-- helper grid -->
+  <g>
+    <!-- 0x1000 -->
+    <rect x="20" y="130" width="860" height="24" fill="#ffffff"/>
+    <text x="34" y="147" class="idx">0x1000</text>
+    <text x="120" y="147" class="cell">Device Type</text>
+    <text x="470" y="147" class="ro">RO</text>
+    <text x="560" y="147" class="muted">UDINT</text>
+    <text x="690" y="147" class="muted">0x00001389</text>
+
+    <!-- 0x1008 -->
+    <rect x="20" y="154" width="860" height="24" fill="#f7f9fc"/>
+    <text x="34" y="171" class="idx">0x1008</text>
+    <text x="120" y="171" class="cell">Device Name</text>
+    <text x="470" y="171" class="ro">RO</text>
+    <text x="560" y="171" class="muted">STRING</text>
+    <text x="690" y="171" class="muted">zynqmp_beckhoff_demo</text>
+
+    <!-- 0x1018 -->
+    <rect x="20" y="178" width="860" height="24" fill="#ffffff"/>
+    <text x="34" y="195" class="idx">0x1018</text>
+    <text x="120" y="195" class="cell">Identity Object</text>
+    <text x="470" y="195" class="ro">RO</text>
+    <text x="560" y="195" class="muted">RECORD</text>
+    <text x="690" y="195" class="muted">Vendor 0x1337 ...</text>
+
+    <!-- 0x1C00 -->
+    <rect x="20" y="202" width="860" height="24" fill="#f7f9fc"/>
+    <text x="34" y="219" class="idx">0x1C00</text>
+    <text x="120" y="219" class="cell">Sync Manager Communication Type</text>
+    <text x="470" y="219" class="ro">RO</text>
+    <text x="560" y="219" class="muted">ARRAY</text>
+    <text x="690" y="219" class="muted">1,2,3,4</text>
+
+    <!-- 0x6000 -->
+    <rect x="20" y="226" width="860" height="24" fill="#ffffff"/>
+    <text x="34" y="243" class="idx">0x6000</text>
+    <text x="120" y="243" class="cell">Inputs &#183; Status</text>
+    <text x="470" y="243" class="ro">RO</text>
+    <text x="560" y="243" class="muted">USINT</text>
+    <text x="690" y="243" class="muted">0x00</text>
+
+    <!-- 0x7000 -->
+    <rect x="20" y="250" width="860" height="24" fill="#f7f9fc"/>
+    <text x="34" y="267" class="idx">0x7000</text>
+    <text x="120" y="267" class="cell">Outputs &#183; Control</text>
+    <text x="470" y="267" class="ro">RO</text>
+    <text x="560" y="267" class="muted">USINT</text>
+    <text x="690" y="267" class="muted">0x00</text>
+
+    <!-- 0x8000 record header (highlighted) -->
+    <rect x="20" y="274" width="860" height="26" fill="#fff6da" stroke="#e8c84d"/>
+    <text x="34" y="292" class="idx">0x8000</text>
+    <text x="120" y="292" class="cell">Parameters  (the two SDO values)</text>
+    <text x="470" y="292" class="ro">RO</text>
+    <text x="560" y="292" class="muted">RECORD</text>
+    <text x="690" y="292" class="muted">SubIndex max = 2</text>
+
+    <!-- 0x8000:01 highlighted RW -->
+    <rect x="20" y="300" width="860" height="26" fill="#eafaf0" stroke="#bfe6cd"/>
+    <text x="50" y="318" class="idx">0x8000:01</text>
+    <text x="120" y="318" class="cell" font-weight="bold">Value 1</text>
+    <text x="470" y="318" class="rw">RW</text>
+    <text x="560" y="318" class="cell">UDINT</text>
+    <text x="690" y="318" class="cell">0  (writable)</text>
+
+    <!-- 0x8000:02 highlighted RW -->
+    <rect x="20" y="326" width="860" height="26" fill="#eafaf0" stroke="#bfe6cd"/>
+    <text x="50" y="344" class="idx">0x8000:02</text>
+    <text x="120" y="344" class="cell" font-weight="bold">Value 2</text>
+    <text x="470" y="344" class="rw">RW</text>
+    <text x="560" y="344" class="cell">UDINT</text>
+    <text x="690" y="344" class="cell">0  (writable)</text>
+  </g>
+
+  <!-- Callout to the two values -->
+  <rect x="20" y="372" width="860" height="70" rx="6" fill="#f3f7ff" stroke="#cdd9ee"/>
+  <text x="34" y="394" class="colh">Requirement R5 / R6</text>
+  <text x="34" y="414" class="note">Objects 0x8000:01 &#8220;Value 1&#8221; and 0x8000:02 &#8220;Value 2&#8221; are exposed as read/write SDO values.</text>
+  <text x="34" y="430" class="note">Names, types and access flags shown here are returned by the slave&#8217;s SDO-Information service (Object &amp; Entry Description).</text>
+
+  <!-- Entry Description detail panel -->
+  <rect x="20" y="454" width="860" height="160" rx="6" fill="#ffffff" stroke="#d6deea"/>
+  <rect x="20" y="454" width="860" height="26" fill="#dbe3f0"/>
+  <text x="34" y="472" class="colh">Entry Description &#8212; 0x8000:01</text>
+
+  <text x="40"  y="500" class="muted">Index</text>
+  <text x="180" y="500" class="idx">0x8000</text>
+  <text x="40"  y="522" class="muted">SubIndex</text>
+  <text x="180" y="522" class="idx">0x01</text>
+  <text x="40"  y="544" class="muted">Name</text>
+  <text x="180" y="544" class="cell">Value 1</text>
+  <text x="40"  y="566" class="muted">Data Type</text>
+  <text x="180" y="566" class="cell">UNSIGNED32 (0x0007)</text>
+  <text x="40"  y="588" class="muted">Bit Length</text>
+  <text x="180" y="588" class="cell">32</text>
+
+  <text x="470" y="500" class="muted">Access</text>
+  <text x="610" y="500" class="rw">Read / Write (PreOP, SafeOP, OP)</text>
+  <text x="470" y="522" class="muted">PDO Mapping</text>
+  <text x="610" y="522" class="cell">No (mailbox SDO only)</text>
+  <text x="470" y="544" class="muted">Backup / Setting</text>
+  <text x="610" y="544" class="cell">&#8212;</text>
+  <text x="470" y="566" class="muted">Source</text>
+  <text x="610" y="566" class="cell">Obj.Parameters.Value1</text>
+  <text x="470" y="588" class="muted">Service</text>
+  <text x="610" y="588" class="cell">CoE SDO-Information (esc_coe.c)</text>
+
+  <!-- Footer -->
+  <text x="24" y="626" class="note">Mockup &#183; US-ZBD-01 &#183; DesignDoc_US-ZBD-01_20260625T0829 &#183; wireframe, not pixel-accurate</text>
+</svg>
