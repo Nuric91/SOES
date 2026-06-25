@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="640" viewBox="0 0 900 640" font-family="Segoe UI, Arial, sans-serif">
+  <!--
+    SII (slave EEPROM) layout map for DesignDoc_US-ZBD-02_20260625T1130.
+    Visualizes the byte image emitted by tools/gen_sii.py from slave.xml.
+    Word offsets are 16-bit words; byte = word*2. Little-endian.
+  -->
+  <rect x="0" y="0" width="900" height="640" fill="#ffffff"/>
+  <text x="450" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#1f2933">
+    Preconfigured SII EEPROM image — layout (gen_sii.py output)
+  </text>
+  <text x="450" y="58" text-anchor="middle" font-size="13" fill="#52606d">
+    ESI slave.xml  →  sii_eeprom.bin / sii_eeprom.c   (US-ZBD-02)
+  </text>
+
+  <!-- Column headers -->
+  <text x="60"  y="92" font-size="12" font-weight="700" fill="#52606d">Word</text>
+  <text x="150" y="92" font-size="12" font-weight="700" fill="#52606d">Region</text>
+  <text x="560" y="92" font-size="12" font-weight="700" fill="#52606d">Source (ESI)</text>
+
+  <!-- Config area -->
+  <rect x="55" y="100" width="790" height="74" rx="6" fill="#e3f2fd" stroke="#1976d2" stroke-width="1.5"/>
+  <text x="65" y="124" font-size="13" font-weight="700" fill="#0d47a1">0x00–0x07</text>
+  <text x="150" y="124" font-size="13" font-weight="700" fill="#0d47a1">Configuration area</text>
+  <text x="150" y="144" font-size="11.5" fill="#1f2933">PDI control/config · SyncImpulseLen · station alias</text>
+  <text x="150" y="162" font-size="11.5" fill="#c62828" font-weight="700">word 0x07 = CRC8(bytes 0–13), poly 0x07, init 0xFF</text>
+  <text x="560" y="144" font-size="11.5" fill="#1f2933">&lt;Eeprom&gt;&lt;ConfigData&gt; / defaults (D5)</text>
+  <text x="560" y="162" font-size="11.5" fill="#1f2933">computed by generator (C4)</text>
+
+  <!-- Identity -->
+  <rect x="55" y="180" width="790" height="56" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="65" y="204" font-size="13" font-weight="700" fill="#1b5e20">0x08–0x0F</text>
+  <text x="150" y="204" font-size="13" font-weight="700" fill="#1b5e20">Identity</text>
+  <text x="150" y="223" font-size="11.5" fill="#1f2933">Vendor ID · Product Code · Revision · Serial (u32 LE)</text>
+  <text x="560" y="204" font-size="11.5" fill="#1f2933">&lt;Vendor&gt;&lt;Id&gt;, &lt;Type ProductCode&gt;,</text>
+  <text x="560" y="223" font-size="11.5" fill="#1f2933">RevisionNo, &lt;Info&gt;&lt;SerialNo&gt;</text>
+
+  <!-- Mailbox cfg -->
+  <rect x="55" y="242" width="790" height="92" rx="6" fill="#fff8e1" stroke="#f9a825" stroke-width="1.5"/>
+  <text x="65" y="266" font-size="13" font-weight="700" fill="#e65100">0x10–0x18</text>
+  <text x="150" y="266" font-size="13" font-weight="700" fill="#e65100">Bootstrap + standard mailbox config</text>
+  <text x="150" y="285" font-size="11.5" fill="#1f2933">0x10–0x13 Bootstrap Rx/Tx mbx (offset,size)</text>
+  <text x="150" y="303" font-size="11.5" fill="#1f2933">0x14–0x17 Std Rx/Tx mbx = 1000 05CE 15CE 05CE  (1486 B)</text>
+  <text x="150" y="321" font-size="11.5" fill="#1f2933">0x18 Mailbox Protocol = 0x000E  (EoE|CoE|FoE)</text>
+  <text x="560" y="285" font-size="11.5" fill="#1f2933">&lt;Bootstrap&gt;0010CE05CE15CE05&lt;/&gt;</text>
+  <text x="560" y="303" font-size="11.5" fill="#1f2933">&lt;Sm&gt; MBoxOut / MBoxIn</text>
+  <text x="560" y="321" font-size="11.5" fill="#1f2933">&lt;Mailbox&gt; CoE/EoE/FoE</text>
+
+  <!-- Reserved + size/version -->
+  <rect x="55" y="340" width="790" height="48" rx="6" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="1.5"/>
+  <text x="65" y="362" font-size="13" font-weight="700" fill="#4a148c">0x19–0x3F</text>
+  <text x="150" y="362" font-size="13" font-weight="700" fill="#4a148c">Reserved · Size (0x3E) · Version=1 (0x3F)</text>
+  <text x="560" y="362" font-size="11.5" fill="#1f2933">--size / &lt;Eeprom&gt;&lt;ByteSize&gt; (A8)</text>
+
+  <!-- Categories -->
+  <rect x="55" y="394" width="790" height="150" rx="6" fill="#eceff1" stroke="#455a64" stroke-width="1.5"/>
+  <text x="65" y="418" font-size="13" font-weight="700" fill="#263238">0x40 …</text>
+  <text x="150" y="418" font-size="13" font-weight="700" fill="#263238">Category TLVs  (type, size-in-words, data)</text>
+
+  <g font-size="11.5" fill="#1f2933">
+    <rect x="150" y="430" width="150" height="26" rx="4" fill="#ffffff" stroke="#90a4ae"/>
+    <text x="160" y="447">STRINGS (10)</text>
+    <rect x="312" y="430" width="150" height="26" rx="4" fill="#ffffff" stroke="#90a4ae"/>
+    <text x="322" y="447">General (30)</text>
+    <rect x="474" y="430" width="120" height="26" rx="4" fill="#ffffff" stroke="#90a4ae"/>
+    <text x="484" y="447">FMMU (40)</text>
+    <rect x="606" y="430" width="130" height="26" rx="4" fill="#ffffff" stroke="#90a4ae"/>
+    <text x="616" y="447">SyncM (41)</text>
+
+    <rect x="150" y="466" width="150" height="26" rx="4" fill="#ffffff" stroke="#90a4ae"/>
+    <text x="160" y="483">TxPDO (50)</text>
+    <rect x="312" y="466" width="150" height="26" rx="4" fill="#ffffff" stroke="#90a4ae"/>
+    <text x="322" y="483">RxPDO (51)</text>
+    <rect x="474" y="466" width="180" height="26" rx="4" fill="#ffebee" stroke="#c62828"/>
+    <text x="484" y="483" fill="#c62828" font-weight="700">End category 0xFFFF</text>
+  </g>
+  <text x="150" y="516" font-size="11.5" fill="#1f2933">Each category word-aligned; encodings per ETG.1000.6 (same as siitool).</text>
+  <text x="150" y="534" font-size="11.5" fill="#1f2933">Source: ESI &lt;Strings&gt;, &lt;General&gt;, &lt;Fmmu&gt;, &lt;Sm&gt;, &lt;RxPdo&gt;/&lt;TxPdo&gt;.</text>
+
+  <!-- footer -->
+  <text x="60" y="586" font-size="11" fill="#52606d">Mode A: image is linked into firmware (sii_eeprom.c) and served via HAL EEP_read → EEP_process — no physical EEPROM.</text>
+  <text x="60" y="606" font-size="11" fill="#52606d">Mode B: sii_eeprom.bin is flashed once into a physical EEPROM. Both modes use the same generated image.</text>
+  <text x="60" y="628" font-size="10.5" fill="#9aa5b1">DesignDoc_US-ZBD-02_20260625T1130 · little-endian · byte = word × 2</text>
+</svg>
