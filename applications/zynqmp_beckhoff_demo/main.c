@@ -181,13 +181,21 @@ int main (void)
       .txpdo_override          = NULL,
       .esc_hw_interrupt_enable = NULL,
       .esc_hw_interrupt_disable= NULL,
+#if defined(ZBD_SII_EMULATION)
+      .esc_hw_eep_handler      = ESC_eep_handler,  /* serve preconfigured SII (US-ZBD-02, Mode A) */
+#else
       .esc_hw_eep_handler      = NULL,
+#endif
       .esc_check_dc_handler    = NULL,
       .get_device_id           = NULL,
    };
 
    EOE_config(&eoe_config);   /* before init (R3) */
    FOE_config(&foe_config);   /* before init (R2) */
+
+#if defined(ZBD_SII_EMULATION)
+   EEP_init();   /* load the preconfigured SII into the emulation buffer (Mode A) */
+#endif
 
    ecat_slv_init(&config);
    while (1)

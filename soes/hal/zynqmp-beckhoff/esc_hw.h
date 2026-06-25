@@ -23,4 +23,11 @@
 void ESC_interrupt_enable (uint32_t mask);
 void ESC_interrupt_disable (uint32_t mask);
 
+/* Preconfigured-SII EEPROM emulation back-end (US-ZBD-02, Mode A). Defined in
+ * soes/hal/zynqmp-beckhoff/esc_hw_eep.c. EEP_init loads the generated SII image
+ * into the working buffer at startup; ESC_eep_handler is wired into
+ * esc_cfg_t.esc_hw_eep_handler so the SOES core EEPROM emulator runs it. */
+void EEP_init (void);
+void ESC_eep_handler (void);
+
 #endif /* __esc_hw__ */

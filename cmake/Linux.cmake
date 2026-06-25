@@ -8,6 +8,7 @@ elseif(ZYNQMP_BECKHOFF_VARIANT)
   set (SOES_DEMO applications/zynqmp_beckhoff_demo)
   set(HAL_SOURCES
 	${SOES_SOURCE_DIR}/soes/hal/zynqmp-beckhoff/esc_hw.c
+	${SOES_SOURCE_DIR}/soes/hal/zynqmp-beckhoff/esc_hw_eep.c
 	${SOES_SOURCE_DIR}/soes/hal/zynqmp-beckhoff/esc_hw.h
 	)
   include_directories(${SOES_SOURCE_DIR}/soes/hal/zynqmp-beckhoff)
